@@ -107,6 +107,8 @@ Skontroloval som štruktúru a obsah ZIP súborov. Na kontrolu stiahnutých arch
 
 ## 🧪 Cvičenia s AI skillmi
 
+[60 hotových promptov k piatim skillom](./priklady_skilly.md) obsahuje zadania na kopírovanie aj kontrolu očakávaného výsledku.
+
 ### 1. Zhrnutie dlhého oznamu
 
 Vložte oznam: „Školenie sa presúva z utorka na štvrtok. Začiatok ostáva o 9:00.“ Skill vráti jednu vetu a kľúčové body. Nepridá miesto, ktoré v ozname nie je.
