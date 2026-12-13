@@ -25,6 +25,12 @@ Na začiatku načítaj [pravidlá VITA](references/pravidla-vita.md) a porovnaj 
 5. Komentáre: zapnuté, prísne moderovanie, odberatelia a členovia, minimálne 1 týždeň. Schválený obrázok nahraj ako miniatúru, nie ako náhradu iného podkladu. Záverečnú obrazovku, reklamy, vhodnosť pre reklamu, premiéru a komentáre rieš podľa úplných pravidiel a oprávnenia. Neodosielaj nepravdivé alebo neoverené hodnotenie vhodnosti pre reklamu
 6. Pred uložením odlíš upravené polia od kontrolovaných. Po uložení obnov Studio a over hodnoty tam, kde ich vidí vlastník. Po publikovaní, ak bolo schválené, zvlášť over stav, funkčnosť prehrávača, kapitoly a prípadné komentáre. Zaznamenaj len overený výsledok; ak sa zápis nepotvrdí, najprv over stav a až potom opakuj. Pri technickej prekážke nezamieňaj chýbajúci dôkaz za neúspech ani za úspech
 
+## Propagácia schválenej premiéry
+
+- Obe vlny OneUp plánuj **presne o 09:00 Europe/Bratislava** v deň potvrdenej premiéry. Žiadny automatický posun o dve či päť minút. Ak termín v Studiu s tým nesedí, nemeň ho bez potvrdenia
+- Prvá vlna: schválená miniatúra 16:9. Druhá vlna: samostatný vizuál 1:1 (1080 × 1080), nie orez. Kontroluj v oboch správne YouTube ID, deň, čas, účty a obrázky. Pozri [pravidlá OneUp](references/pravidla-socialne-siete-oneup.md)
+- Pri rozdelenom videu over podklady pre konkrétne ID a stopáž dielu; časy z celej verzie neprenášaj. Za otáznikom smie nasledovať označenie dielu, napríklad `? (1. Časť)`. Presnú URL kurzu a kapitoly porovnaj s nezávisle overenými podkladmi podľa [návodu na lokálnu kontrolu](examples/pouzitie.md)
+
 ## Podklady podľa potreby
 
 - [Kompletné pravidlá VITA](references/pravidla-vita.md): miniatúry, speňažovanie, záverečné obrazovky, premiéry, štyri komentáre, reakcie a evidencia

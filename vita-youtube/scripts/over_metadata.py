@@ -24,7 +24,7 @@ def over(d):
     err(0 < len(title) <= 100, 'Názov musí mať najviac 100 znakov.')
     err(title.startswith(f'Online {unit} {name} - '), 'Chýba presný názov kurzu alebo programu a spojovník.')
     if d.get('otazka') is True:
-        err(title.endswith('?'), 'Otázka musí mať na konci otáznik.')
+        err(bool(re.search(r'\?(?: \([1-9][0-9]*\. Časť\))?$', title)), 'Otáznik patrí na koniec otázky, pred prípadné označenie dielu.')
     subject = title.removeprefix(f'Online {unit} {name} - ')
     for keyword in d.get('klucove_slova_nazvu', []):
         expected = keyword[:1].upper() + keyword[1:]
@@ -36,9 +36,14 @@ def over(d):
     url_line = lines[1] if len(lines) > 1 else ''
     url = urlparse(url_line.removeprefix('➡ '))
     err(url_line.startswith('➡ ') and url.scheme == 'https' and url.hostname in ('www.vita.sk', 'vita.sk') and len(url.path.strip('/')) > 0, 'Na druhom riadku chýba priamy odkaz na VITA.')
+    expected_url = d.get('overeny_odkaz_kurzu')
+    if expected_url:
+        err(url_line == f'➡ {expected_url}', 'Úvodný odkaz nesmeruje na overenú URL tohto kurzu alebo programu.')
+    elif d.get('kompletna_kontrola'):
+        upozornenia.append('Chýba nezávisle overená presná URL kurzu alebo programu.')
     heading = f'⭐ Obsah online {unit}u {name} ⭐'
     err(lines.count(heading) == 1, 'Chýba presný nadpis obsahu bez prípony videa.')
-    times = []
+    times, chapter_lines = [], []
     if heading in lines:
         idx = lines.index(heading)
         err(idx == 3 and lines[2] == '', 'Obsah musí byť hneď za výzvou a odkazom, pred sprievodným textom.')
@@ -48,6 +53,7 @@ def over(d):
             h, minute, s = map(int, m.groups()[:3])
             err(minute < 60 and s < 60, 'Minúty a sekundy musia byť v rozsahu 00 až 59.')
             times.append(h*3600+minute*60+s)
+            chapter_lines.append(line)
         err(not any(STAMP.match(line) for line in lines[idx+1+len(times):]), 'Ďalšia časová značka je mimo súvislého bloku alebo má chybný formát.')
     if d.get('kapitoly_rozpracovane') is True and not times:
         upozornenia.append('Kapitoly sú rozpracované. Bez dôkazu ich neukladaj do Studia.')
@@ -59,6 +65,26 @@ def over(d):
             err(dur - times[-1] >= 10, 'Posledná kapitola musí mať aspoň 10 sekúnd, nesmie presiahnuť stopáž.')
         if d.get('casovanie_overene') is not True:
             upozornenia.append('Časovanie nie je označené za overené; formát nenahrádza kontrolu titulkov.')
+    evidence = d.get('overene_kapitoly')
+    if evidence is not None:
+        vid, source_id = d.get('video_id'), d.get('zdroj_video_id')
+        err(isinstance(vid, str) and bool(re.fullmatch(r'[A-Za-z0-9_-]{11}', vid)) and vid == source_id,
+            'Overené kapitoly nepatria k ID kontrolovaného videa.')
+        err(isinstance(evidence, list) and bool(evidence) and evidence == chapter_lines,
+            'Časy, názvy alebo poradie kapitol sa nezhodujú s overeným podkladom k dielu.')
+    elif d.get('kompletna_kontrola') and times:
+        upozornenia.append('Kapitoly neboli porovnané s nezávislým podkladom ku konkrétnemu YouTube ID.')
+    promo = d.get('oneup')
+    if promo is not None:
+        if not isinstance(promo, dict):
+            err(False, 'OneUp musí byť objekt s údajmi oboch vĺn.')
+        else:
+            day = promo.get('datum_premiery')
+            err(isinstance(day, str) and bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}', day or '')),
+                'Chýba overený dátum premiéry vo formáte RRRR-MM-DD.')
+            err(promo.get('pasmo') == 'Europe/Bratislava', 'OneUp musí používať pásmo Europe/Bratislava.')
+            for wave in ('prva_vlna', 'druha_vlna'):
+                err(promo.get(wave) == f'{day} 09:00', 'Obe vlny OneUp musia byť presne o 09:00 v deň premiéry.')
     tags = re.findall(r'#[\w]+',lines[-1]) if lines else []
     warn(bool(tags), 'Na konci chýbajú hashtagy.')
     warn(len(tags) == len(set(t.casefold() for t in tags)), 'Hashtagy obsahujú duplicity.')
