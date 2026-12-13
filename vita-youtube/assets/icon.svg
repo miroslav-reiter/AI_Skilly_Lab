@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">VITA YouTube workflow: video a kontrolný zoznam</title>
+  <rect x="22" y="22" width="468" height="468" rx="114" fill="#12152B"/>
+  <rect x="44" y="44" width="424" height="424" rx="96" fill="none" stroke="#313550" stroke-width="4"/>
+  <rect x="100" y="111" width="298" height="200" rx="42" fill="#FF1859"/>
+  <path d="M225 165v93l78-46.5z" fill="#FFF"/>
+  <rect x="119" y="339" width="174" height="17" rx="8.5" fill="#AEB8D4"/>
+  <rect x="119" y="376" width="127" height="17" rx="8.5" fill="#687396"/>
+  <circle cx="361" cy="352" r="67" fill="#12152B"/>
+  <circle cx="361" cy="352" r="54" fill="#54E6B7"/>
+  <path d="m335 352 18 18 35-38" fill="none" stroke="#12152B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
