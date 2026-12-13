@@ -62,7 +62,7 @@ description: Vytvára stručné zhrnutie z dodaného textu.
 | Porovnať dve platformy | Rovnaké zadanie, rovnaké dáta a rovnaké kritériá |
 | Odhaliť domýšľanie | Skúšku, pri ktorej zámerne chýba rozhodujúci údaj |
 
-## 🎬 Praktické príklady vo videu
+## 🧪 Cvičenia s AI skillmi
 
 ### 1. Zhrnutie ľubovoľného textu
 
@@ -116,8 +116,6 @@ Používame vymyslené alebo anonymizované údaje. Do podkladov nevkladáme hes
 
 ## 📚 Užitočné odkazy a zdroje
 
-- [OpenAI Help Center: Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills)
-- [Gemini Apps Help: Vytváranie a správa zručností](https://support.google.com/gemini/answer/17094296?hl=sk)
-- [VITA Academy: Online kurzy umelej inteligencie](https://www.vita.sk/online-kurzy-umela-inteligencia-ai/)
-
-**Autor:** [Miroslav Reiter](https://github.com/miroslav-reiter)
+1. [OpenAI Help Center: Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills)
+2. [Gemini Apps Help: Vytváranie a správa zručností](https://support.google.com/gemini/answer/17094296?hl=sk)
+3. [VITA Academy: Online kurzy umelej inteligencie](https://www.vita.sk/online-kurzy-umela-inteligencia-ai/)
