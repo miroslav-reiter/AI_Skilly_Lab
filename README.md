@@ -69,6 +69,22 @@ description: Pripravuje návrhy FAQ zo schválených podkladov.
 9. Odpoveď na obchodný dopyt z platného cenníka a schválených podmienok
 10. Príprava opakovaného firemného nákupu podľa zásob a minimálnych množstiev
 
+## 📦 Skilly a ZIP balíky
+
+| Skill | ChatGPT | Google Gemini |
+| --- | --- | --- |
+| Zhrnutie textu | [SKILL.md](./chatgpt/zhrnutie-textu/SKILL.md) · [ZIP](./chatgpt/Zhrnutie_Textu.zip?raw=1) | [SKILL.md](./gemini/zhrnutie-textu/SKILL.md) · [ZIP](./gemini/Zhrnutie_Textu.zip?raw=1) |
+| VITA FAQ | [SKILL.md](./chatgpt/vita-faq/SKILL.md) · [ZIP](./chatgpt/VITA_FAQ.zip?raw=1) | [SKILL.md](./gemini/vita-faq/SKILL.md) · [ZIP](./gemini/VITA_FAQ.zip?raw=1) |
+| Zápis zo stretnutia | [SKILL.md](./chatgpt/zapis-zo-stretnutia/SKILL.md) · [ZIP](./chatgpt/Zapis_Zo_Stretnutia.zip?raw=1) | [SKILL.md](./gemini/zapis-zo-stretnutia/SKILL.md) · [ZIP](./gemini/Zapis_Zo_Stretnutia.zip?raw=1) |
+
+Každá platforma má vlastný priečinok a samostatný ZIP. V archíve je `SKILL.md` priamo v koreňovom priečinku. Balíky obsahujú aj šablóny, podklady, testovacie scenáre a ikony SVG a PNG. Ikony sú podklad na použitie, nie nastavenie ikony v aplikácii.
+
+1. Stiahnite si ZIP pre svoju platformu
+2. Pred nahratím si prezrite `SKILL.md` a podklady
+3. Po nahratí spustite scenáre z priečinka `tests/` na fiktívnych dátach
+
+[Kontrolné súčty SHA-256](./SHA256SUMS.txt) umožňujú overiť integritu ZIP súborov. Skontrolovali sme štruktúru a obsah archívov. Testovacie scenáre sú pripravené na spustenie po nahratí, živý import zatiaľ nie je overený.
+
 ## 🧩 Prompt vs. skill vs. automatizácia
 
 | Nástroj | Úloha | Príklad |
@@ -127,7 +143,7 @@ Podklad: v apríli 120 objednávok, v máji 150. Náklady nie sú uvedené. Skil
 
 ### 10. Návrh odpovede na obchodný dopyt
 
-Zákazník chce 12 licencií do piatku. Podklad obsahuje cenu pre 10 licencií, ale nepotvrdzuje lehota ani cena pre 12. Skill pripraví koncept bez vymyslenej ceny či sľúbeného termínu a vypíše, čo treba overiť.
+Zákazník chce 12 licencií do piatku. Podklad obsahuje cenu pre 10 licencií, ale nepotvrdzuje lehotu ani cenu pre 12. Skill pripraví koncept bez vymyslenej ceny či sľúbeného termínu a vypíše, čo treba overiť.
 
 ## ⚠️ Typické chyby a správne použitie
 
