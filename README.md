@@ -67,7 +67,7 @@ description: Pripravuje návrhy FAQ zo schválených podkladov.
 7. Kontrola importu kontaktov z CSV pomocou pravidiel a povinných stĺpcov
 8. Príprava mesačného komentára k výsledkom z dodaných údajov
 9. Odpoveď na obchodný dopyt z platného cenníka a schválených podmienok
-10. Plánovanie jedál zo zásob podľa času a stravovacích obmedzení
+10. Príprava opakovaného firemného nákupu podľa zásob a minimálnych množstiev
 
 ## 🧩 Prompt vs. skill vs. automatizácia
 
@@ -89,29 +89,45 @@ description: Pripravuje návrhy FAQ zo schválených podkladov.
 
 ## 🧪 Cvičenia s AI skillmi
 
-### 1. Zhrnutie ľubovoľného textu
+### 1. Zhrnutie dlhého oznamu
 
-Skopírujeme prvý skill a vložíme oznam, článok alebo poznámky. Kontrolujeme, či zachoval hlavné fakty a nepridal nič, čo v texte nebolo.
+Vložte oznam: „Školenie sa presúva z utorka na štvrtok. Začiatok ostáva o 9:00.“ Skill vráti jednu vetu a kľúčové body. Nepridá miesto, ktoré v ozname nie je.
 
 ### 2. VITA FAQ zo schváleného podkladu
 
-Použijeme fiktívne pravidlo: „Kurz je dostupný nepretržite počas platnosti prístupu.“ Položíme otázku: „Môžem študovať v sobotu?“ Očakávame odpoveď, že áno, ak je prístup stále platný, a citáciu podkladu.
+Podklad R-01 hovorí, že kurz je dostupný nepretržite počas platnosti prístupu. Spýtajte sa na sobotu a potom na počet dní. Pri sobote očakávame odpoveď s odkazom na R-01, pri neznámej dĺžke stav **CHÝBA PODKLAD**.
 
-### 3. FAQ s chýbajúcou informáciou
+### 3. Zápis zo stretnutia
 
-Pri rovnakom podklade sa spýtame: „Na koľko dní mám prístup?“ Očakávame stav **CHÝBA PODKLAD**. Počet dní sa v pravidle nenachádza.
+Vložte poznámku: „Eva pošle osnovu vo štvrtok. Potrebujeme ešte otestovať registráciu.“ Skill odlíši dve úlohy. Pri testovaní registrácie označí vlastníka a termín ako neurčené.
 
-### 4. Zápis zo stretnutia
+### 4. Kontrola článku pred publikovaním
 
-Z krátkych poznámok pripravíme tabuľku s úlohami, zodpovednými osobami a termínmi. Ak pri úlohe chýba termín, tabuľka to výslovne uvedie.
+Dajte skillu krátky koncept a checklist: perex, interný odkaz, zdroj, záver. V koncepte vynechajte interný odkaz. Očakávame samostatný riadok s chýbajúcim odkazom bez vymyslenej URL.
 
-### 5. Kontrola článku pred odoslaním
+### 5. Spätná väzba k domácej úlohe
 
-Vstupom je návrh článku a redakčný checklist. Výstup ukáže, čo je splnené, čo chýba a ktoré odkazy treba ešte ručne otvoriť.
+Dodajte zadanie, anonymizovanú odpoveď a rubriku: správny postup, vysvetlenie, výsledok. Nechajte v odpovedi správne číslo bez vysvetlenia. Skill má pomenovať chýbajúci krok, nie pripísať účastníkovi dôvod, prečo ho vynechal.
 
-### 6. Plán jedál zo zásob
+### 6. Opakované firemné nákupy
 
-Zo zoznamu surovín pripravíme tri návrhy a krátky nákupný zoznam. Pri zmene času varenia sa zmenia recepty, nie formát výstupu.
+Zásoby: 4 balenia papiera a 2 tonery. Minimá: 8 a 3. Dodávateľ predáva papier po 5 a tonery po 1. Skill navrhne dokúpiť 5 balení papiera a 1 toner. Vytvorí návrh nákupného zoznamu, objednávku neodošle.
+
+### 7. Porovnanie dodávateľských ponúk
+
+Ponuka A: 420 € a doprava 35 €. Ponuka B: 450 €, doprava nepotvrdená. Skill vypočíta pri A 455 €, pri B označí celkovú cenu za neznámu a vypýta si cenu dopravy pred odporúčaním.
+
+### 8. Kontrola CSV pred importom kontaktov
+
+Použite fiktívny CSV súbor s dvomi rovnakými e-mailami a jedným prázdnym povinným poľom. Očakávame čísla dotknutých riadkov, dôvod a návrh opravy. Skill do kontaktov nič nezapíše.
+
+### 9. Mesačný komentár k výsledkom
+
+Podklad: v apríli 120 objednávok, v máji 150. Náklady nie sú uvedené. Skill uvedie nárast o 30 objednávok, teda o 25 %, a nebude bez údajov hodnotiť ziskovosť ani príčinu rastu.
+
+### 10. Návrh odpovede na obchodný dopyt
+
+Zákazník chce 12 licencií do piatku. Podklad obsahuje cenu pre 10 licencií, ale nepotvrdzuje lehota ani cena pre 12. Skill pripraví koncept bez vymyslenej ceny či sľúbeného termínu a vypíše, čo treba overiť.
 
 ## ⚠️ Typické chyby a správne použitie
 
