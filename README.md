@@ -12,24 +12,26 @@ Testovací repozitár na praktické trénovanie AI zručností v ChatGPT a Googl
 2. Asistent použije pravidlá a podklady z vybranej schopnosti.
 3. Výsledok skontrolujeme podľa vzoru. Pri chýbajúcom údaji doplníme podklad, namiesto toho, aby ho asistent domýšľal.
 
-### 📌 Základná štruktúra súboru SKILL.md
+### 📌 Prvý skill: Zhrnutie textu
 
 ```markdown
 ---
-name: vita-faq
-description: Pripravuje návrhy FAQ zo schválených podkladov.
+name: zhrnutie-textu
+description: Vytvára stručné zhrnutie z dodaného textu.
 ---
 
 # Postup
-1. Skontroluj otázku a podklad.
-2. Priprav krátku odpoveď a uveď bod podkladu.
-3. Ak údaj chýba, vráť stav CHÝBA PODKLAD.
-4. Výstup odovzdaj na kontrolu. Nič nepublikuj.
+1. Použi iba informácie z dodaného textu.
+2. Vráť jednu vetu s hlavnou myšlienkou a najviac tri kľúčové body.
+3. Dôležité nejasnosti pridaj do sekcie Na overenie.
+4. Ak text chýba, vypýtaj si ho. Nič nedopĺňaj z pamäti.
 ```
+
+**Prvý test:** Vstup: „Školenie sa presúva z utorka na štvrtok. Začiatok ostáva o 9:00.“ Skill má zachytiť nový deň a nezmenený čas. Miesto nemá doplniť, lebo nie je uvedené.
 
 | Prvok | Čo doň patrí |
 | --- | --- |
-| `name` | Názov skillu, napríklad `vita-faq` |
+| `name` | Názov skillu, napríklad `zhrnutie-textu` |
 | `description` | Pri akej úlohe sa má použiť a aký výstup pripravuje |
 | Pokyny | Postup, formát výsledku a pravidlá pre výnimky |
 | Podklady | Schválené pravidlá, príklady výstupov a testovacie vstupy |
@@ -62,23 +64,40 @@ description: Pripravuje návrhy FAQ zo schválených podkladov.
 
 ## 🎬 Praktické príklady vo videu
 
-### 1. VITA FAQ zo schváleného podkladu
+### 1. Zhrnutie ľubovoľného textu
+
+Skopírujeme prvý skill a vložíme oznam, článok alebo poznámky. Kontrolujeme, či zachoval hlavné fakty a nepridal nič, čo v texte nebolo.
+
+### 2. VITA FAQ zo schváleného podkladu
 
 Použijeme fiktívne pravidlo: „Kurz je dostupný nepretržite počas platnosti prístupu.“ Položíme otázku: „Môžem študovať v sobotu?“ Očakávame odpoveď, že áno, ak je prístup stále platný, a citáciu podkladu.
 
-### 2. FAQ s chýbajúcou informáciou
+```markdown
+---
+name: vita-faq
+description: Pripravuje návrhy FAQ zo schválených podkladov.
+---
+
+# Postup
+1. Skontroluj otázku a podklad.
+2. Priprav krátku odpoveď a uveď bod podkladu.
+3. Ak údaj chýba, vráť stav CHÝBA PODKLAD.
+4. Výstup odovzdaj na kontrolu. Nič nepublikuj.
+```
+
+### 3. FAQ s chýbajúcou informáciou
 
 Pri rovnakom podklade sa spýtame: „Na koľko dní mám prístup?“ Očakávame stav **CHÝBA PODKLAD**. Počet dní sa v pravidle nenachádza.
 
-### 3. Zápis zo stretnutia
+### 4. Zápis zo stretnutia
 
 Z krátkych poznámok pripravíme tabuľku s úlohami, zodpovednými osobami a termínmi. Ak pri úlohe chýba termín, tabuľka to výslovne uvedie.
 
-### 4. Kontrola článku pred odoslaním
+### 5. Kontrola článku pred odoslaním
 
 Vstupom je návrh článku a redakčný checklist. Výstup ukáže, čo je splnené, čo chýba a ktoré odkazy treba ešte ručne otvoriť.
 
-### 5. Plán jedál zo zásob
+### 6. Plán jedál zo zásob
 
 Zo zoznamu surovín pripravíme tri návrhy a krátky nákupný zoznam. Pri zmene času varenia sa zmenia recepty, nie formát výstupu.
 
