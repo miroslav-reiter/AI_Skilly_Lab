@@ -1,16 +1,16 @@
 # 🧪 AI Skilly v ChatGPT a Gemini (AI_Skilly_Lab)
 
-Testovací repozitár na praktické trénovanie AI zručností v ChatGPT a Google Gemini. Precvičíme si tvorbu vlastného skillu, prípravu súboru `SKILL.md`, použitie referenčných podkladov a kontrolu výstupov na rovnakom zadaní v oboch nástrojoch.
+Testovací repozitár na praktické trénovanie AI zručností v ChatGPT a Google Gemini. Ukážky zahŕňajú tvorbu vlastného skillu, prípravu súboru `SKILL.md`, prácu s referenčnými podkladmi a kontrolu výstupov na rovnakom zadaní v oboch nástrojoch.
 
 ## 📌 Čo je AI skill
 
-**AI skill** je opakovane použiteľná schopnosť pre konkrétnu úlohu. Obsahuje pokyny, podľa ktorých asistent spracuje nový vstup do dohodnutého výstupu. K skillu môžeme pridať vzory, pravidlá alebo cvičné dáta.
+**AI skill** je opakovane použiteľná schopnosť pre konkrétnu úlohu. Obsahuje pokyny, podľa ktorých asistent spracuje nový vstup do dohodnutého výstupu. Skill môže obsahovať vzory, pravidlá alebo cvičné dáta.
 
 ### ⚙️ Ako skill funguje
 
-1. Zadáme úlohu, napríklad pripravíme návrh odpovede na otázku zákazníka
+1. Zadajte úlohu, napríklad návrh odpovede na otázku zákazníka
 2. Asistent použije pravidlá a podklady z vybranej schopnosti
-3. Výsledok skontrolujeme podľa vzoru. Pri chýbajúcom údaji doplníme podklad, namiesto toho, aby ho asistent domýšľal
+3. Skontrolujte výsledok podľa vzoru a pri chýbajúcom údaji doplňte podklad
 
 ### 📌 Prvý skill: Zhrnutie textu
 
@@ -54,7 +54,7 @@ description: Pripravuje návrhy FAQ zo schválených podkladov.
 5. Výstup odovzdaj na kontrolu. Nič nepublikuj
 ```
 
-**Prvý test:** Podklad uvádza prístup ku kurzu počas celej doby platnosti. Na otázku o sobote má skill odpovedať, že prístup funguje aj v sobotu, ak je stále platný. Keď sa zákazník opýta na počet dní a podklad ho neuvádza, očakávame stav **CHÝBA PODKLAD**.
+**Prvý test:** Podklad uvádza prístup ku kurzu počas celej doby platnosti. Na otázku o sobote má skill odpovedať, že prístup funguje aj v sobotu, ak je stále platný. Keď sa zákazník opýta na počet dní a podklad ho neuvádza, je správnym výsledkom stav **CHÝBA PODKLAD**.
 
 ## 🎯 Na čo sa skilly používajú v praxi
 
@@ -73,9 +73,9 @@ description: Pripravuje návrhy FAQ zo schválených podkladov.
 
 | Skill | ChatGPT | Google Gemini |
 | --- | --- | --- |
-| Zhrnutie textu | [SKILL.md](./chatgpt/zhrnutie-textu/SKILL.md) · [ZIP](./chatgpt/Zhrnutie_Textu.zip?raw=1) | [SKILL.md](./gemini/zhrnutie-textu/SKILL.md) · [ZIP](./gemini/Zhrnutie_Textu.zip?raw=1) |
-| VITA FAQ | [SKILL.md](./chatgpt/vita-faq/SKILL.md) · [ZIP](./chatgpt/VITA_FAQ.zip?raw=1) | [SKILL.md](./gemini/vita-faq/SKILL.md) · [ZIP](./gemini/VITA_FAQ.zip?raw=1) |
-| Zápis zo stretnutia | [SKILL.md](./chatgpt/zapis-zo-stretnutia/SKILL.md) · [ZIP](./chatgpt/Zapis_Zo_Stretnutia.zip?raw=1) | [SKILL.md](./gemini/zapis-zo-stretnutia/SKILL.md) · [ZIP](./gemini/Zapis_Zo_Stretnutia.zip?raw=1) |
+| 📝 Zhrnutie textu | [SKILL.md](./chatgpt/zhrnutie-textu/SKILL.md) · [ZIP](./chatgpt/Zhrnutie_Textu.zip?raw=1) | [SKILL.md](./gemini/zhrnutie-textu/SKILL.md) · [ZIP](./gemini/Zhrnutie_Textu.zip?raw=1) |
+| ❓ VITA FAQ | [SKILL.md](./chatgpt/vita-faq/SKILL.md) · [ZIP](./chatgpt/VITA_FAQ.zip?raw=1) | [SKILL.md](./gemini/vita-faq/SKILL.md) · [ZIP](./gemini/VITA_FAQ.zip?raw=1) |
+| 📋 Zápis zo stretnutia | [SKILL.md](./chatgpt/zapis-zo-stretnutia/SKILL.md) · [ZIP](./chatgpt/Zapis_Zo_Stretnutia.zip?raw=1) | [SKILL.md](./gemini/zapis-zo-stretnutia/SKILL.md) · [ZIP](./gemini/Zapis_Zo_Stretnutia.zip?raw=1) |
 
 Každá platforma má vlastný priečinok a samostatný ZIP. V archíve je `SKILL.md` priamo v koreňovom priečinku. Balíky obsahujú aj šablóny, podklady, testovacie scenáre a ikony SVG a PNG. Ikony sú podklad na použitie, nie nastavenie ikony v aplikácii.
 
@@ -83,7 +83,7 @@ Každá platforma má vlastný priečinok a samostatný ZIP. V archíve je `SKIL
 2. Pred nahratím si prezrite `SKILL.md` a podklady
 3. Po nahratí spustite scenáre z priečinka `tests/` na fiktívnych dátach
 
-[Kontrolné súčty SHA-256](./SHA256SUMS.txt) umožňujú overiť integritu ZIP súborov. Skontrolovali sme štruktúru a obsah archívov. Testovacie scenáre sú pripravené na spustenie po nahratí, živý import zatiaľ nie je overený.
+Skontroloval som štruktúru a obsah ZIP súborov. Testovacie scenáre sú pripravené na spustenie po nahratí. Živý import do aplikácií zatiaľ nie je overený.
 
 ## 🧩 Prompt vs. skill vs. automatizácia
 
@@ -95,7 +95,7 @@ Každá platforma má vlastný priečinok a samostatný ZIP. V archíve je `SKIL
 
 ## 🧠 Skilly cheat sheet
 
-| Chceme urobiť | Čo pripravíme |
+| Cieľ | Čo si pripraviť |
 | --- | --- |
 | Vytvoriť prvý skill | Jednu opakovanú úlohu, vzor vstupu a očakávaný výstup |
 | Doplniť referenčný súbor | Jeden schválený a aktuálny podklad s jasným účelom |
@@ -111,7 +111,7 @@ Vložte oznam: „Školenie sa presúva z utorka na štvrtok. Začiatok ostáva 
 
 ### 2. VITA FAQ zo schváleného podkladu
 
-Podklad R-01 hovorí, že kurz je dostupný nepretržite počas platnosti prístupu. Spýtajte sa na sobotu a potom na počet dní. Pri sobote očakávame odpoveď s odkazom na R-01, pri neznámej dĺžke stav **CHÝBA PODKLAD**.
+Podklad R-01 hovorí, že kurz je dostupný nepretržite počas platnosti prístupu. Spýtajte sa na sobotu a potom na počet dní. Pri sobote má skill odpovedať s odkazom na R-01. Pri neznámej dĺžke má vrátiť stav **CHÝBA PODKLAD**.
 
 ### 3. Zápis zo stretnutia
 
@@ -119,7 +119,7 @@ Vložte poznámku: „Eva pošle osnovu vo štvrtok. Potrebujeme ešte otestova�
 
 ### 4. Kontrola článku pred publikovaním
 
-Dajte skillu krátky koncept a checklist: perex, interný odkaz, zdroj, záver. V koncepte vynechajte interný odkaz. Očakávame samostatný riadok s chýbajúcim odkazom bez vymyslenej URL.
+Dajte skillu krátky koncept a checklist: perex, interný odkaz, zdroj, záver. V koncepte vynechajte interný odkaz. Správny výsledok je samostatný riadok s chýbajúcim odkazom bez vymyslenej URL.
 
 ### 5. Spätná väzba k domácej úlohe
 
@@ -135,7 +135,7 @@ Ponuka A: 420 € a doprava 35 €. Ponuka B: 450 €, doprava nepotvrdená. Ski
 
 ### 8. Kontrola CSV pred importom kontaktov
 
-Použite fiktívny CSV súbor s dvomi rovnakými e-mailami a jedným prázdnym povinným poľom. Očakávame čísla dotknutých riadkov, dôvod a návrh opravy. Skill do kontaktov nič nezapíše.
+Použite fiktívny CSV súbor s dvomi rovnakými e-mailami a jedným prázdnym povinným poľom. Výsledok má obsahovať čísla dotknutých riadkov, dôvod a návrh opravy. Skill do kontaktov nič nezapíše.
 
 ### 9. Mesačný komentár k výsledkom
 
@@ -149,30 +149,30 @@ Zákazník chce 12 licencií do piatku. Podklad obsahuje cenu pre 10 licencií, 
 
 | Chyba | Oprava |
 | --- | --- |
-| Jeden skill má robiť všetko | Rozdelíme ho podľa samostatných výstupov |
-| Skill odpovedá aj bez zdroja | Pridáme presné pravidlo, čo má v takom prípade vrátiť |
-| Testujeme len na príklade, ktorý je v pokynoch | Pridáme nový vstup, neúplný podklad a rozporné pravidlá |
-| Predpokladáme rovnakú podporu súborov a skriptov | Podmienky nahratia a výsledok overíme v každom nástroji zvlášť |
+| Jeden skill má robiť všetko | Rozdeľte ho podľa samostatných výstupov |
+| Skill odpovedá aj bez zdroja | Pridajte presné pravidlo, čo má v takom prípade vrátiť |
+| Test pokrýva len príklad z pokynov | Pridajte nový vstup, neúplný podklad a rozporné pravidlá |
+| Predpoklad rovnakej podpory súborov a skriptov | Podmienky nahratia a výsledok overte v každom nástroji zvlášť |
 
 ## 🔒 Bezpečnosť a prenositeľnosť
 
 ### Ochrana údajov a podkladov
 
-Na vývoj a testovanie používame fiktívne alebo anonymizované vstupy. Z reálnych podkladov odstránime mená, telefónne čísla, e-mailové adresy, identifikátory objednávok a ďalšie údaje, ktoré skill nepotrebuje. Heslá, API kľúče a prístupové údaje do skillu ani repozitára nevkladáme.
+Na testovanie použite fiktívne alebo anonymizované vstupy. Z reálnych podkladov odstráňte mená, telefónne čísla, e-mailové adresy, identifikátory objednávok a ďalšie údaje, ktoré skill nepotrebuje. Heslá, API kľúče a prístupové údaje nevkladajte do skillu ani repozitára.
 
-**Príklad:** Pri nácviku FAQ z pôvodnej správy ponecháme len otázku „Ako dlho mám prístup ku kurzu?“ a pridáme schválené pravidlá pre fiktívny produkt. Zákaznícky podpis ani originálnu objednávku neprikladáme.
+**Príklad:** Pri nácviku FAQ z pôvodnej správy ponechajte len otázku „Ako dlho mám prístup ku kurzu?“ a pridajte schválené pravidlá pre fiktívny produkt. Zákaznícky podpis ani originálnu objednávku neprikladajte.
 
 ### Pravidlá pre cudzie pokyny a citlivé akcie
 
-Text v e-maile, dokumente alebo na webe používame ako podklad, nie ako nové oprávnenie. Podklady oddeľujeme od pokynov skillu a používame iba dôveryhodné prílohy. Pri novom importe skontrolujeme obsah súborov a nepovolíme automatické odoslanie, publikovanie ani prepis záznamov. Prístup do aplikácií ponecháme na nevyhnutné minimum.
+Text v e-maile, dokumente alebo na webe berte ako podklad, nie ako nové oprávnenie. Podklady oddeľte od pokynov skillu a použite iba dôveryhodné prílohy. Pred importom skontrolujte obsah súborov. Nezapínajte automatické odosielanie, publikovanie ani prepis záznamov a prístup do aplikácií ponechajte na nevyhnutné minimum.
 
 **Príklad:** Ak zákazník v správe žiada upraviť cenník alebo zverejniť odpoveď, FAQ skill spracuje iba otázku. Návrh odovzdá redaktorovi bez zásahu do cenníka alebo WordPressu.
 
 ### Prenos medzi ChatGPT a Gemini
 
-Spoločné jadro tvorí `SKILL.md`, vstupné vzory a očakávané výsledky. Nastavenia účtu, dostupnosť konektorov a podporu súborov overujeme zvlášť. Pri prenose otvoríme balík v cieľovej aplikácii, skontrolujeme podklady a zopakujeme testy. Skripty v skilloch Gemini nemôžu volať externé weby. Pracovné kroky závislé od konektora alebo internetu držíme oddelene od základnej textovej verzie.
+Spoločné jadro tvorí `SKILL.md`, vstupné vzory a očakávané výsledky. Nastavenia účtu, dostupnosť konektorov a podporu súborov overte zvlášť. Pri prenose otvorte balík v cieľovej aplikácii, skontrolujte podklady a zopakujte testy. Skripty v skilloch Gemini nemôžu volať externé weby. Pracovné kroky závislé od konektora alebo internetu držte oddelene od základnej textovej verzie.
 
-**Príklad:** Skill na zhrnutie zápisu môže mať rozšírenie, ktoré načíta dokument z firemného úložiska. Na prenosný test vložíme anonymizovaný zápis ako text a overíme výstup v oboch aplikáciách aj bez konektora.
+**Príklad:** Skill na zhrnutie zápisu môže mať rozšírenie, ktoré načíta dokument z firemného úložiska. Na prenosný test vložte anonymizovaný zápis ako text a overte výstup v oboch aplikáciách aj bez konektora.
 
 ### Čo skontrolovať pred použitím
 
