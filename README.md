@@ -8,9 +8,9 @@ Testovací repozitár na praktické trénovanie AI zručností v ChatGPT a Googl
 
 ### ⚙️ Ako skill funguje
 
-1. Zadáme úlohu, napríklad pripravíme návrh odpovede na otázku zákazníka.
-2. Asistent použije pravidlá a podklady z vybranej schopnosti.
-3. Výsledok skontrolujeme podľa vzoru. Pri chýbajúcom údaji doplníme podklad, namiesto toho, aby ho asistent domýšľal.
+1. Zadáme úlohu, napríklad pripravíme návrh odpovede na otázku zákazníka
+2. Asistent použije pravidlá a podklady z vybranej schopnosti
+3. Výsledok skontrolujeme podľa vzoru. Pri chýbajúcom údaji doplníme podklad, namiesto toho, aby ho asistent domýšľal
 
 ### 📌 Prvý skill: Zhrnutie textu
 
@@ -21,10 +21,10 @@ description: Vytvára stručné zhrnutie z dodaného textu.
 ---
 
 # Postup
-1. Použi iba informácie z dodaného textu.
-2. Vráť jednu vetu s hlavnou myšlienkou a najviac tri kľúčové body.
-3. Dôležité nejasnosti pridaj do sekcie Na overenie.
-4. Ak text chýba, vypýtaj si ho. Nič nedopĺňaj z pamäti.
+1. Použi iba informácie z dodaného textu
+2. Vráť jednu vetu s hlavnou myšlienkou a najviac tri kľúčové body
+3. Dôležité nejasnosti pridaj do sekcie Na overenie
+4. Ak text chýba, vypýtaj si ho. Nič nedopĺňaj z pamäti
 ```
 
 **Prvý test:** Vstup: „Školenie sa presúva z utorka na štvrtok. Začiatok ostáva o 9:00.“ Skill má zachytiť nový deň a nezmenený čas. Miesto nemá doplniť, lebo nie je uvedené.
@@ -36,13 +36,38 @@ description: Vytvára stručné zhrnutie z dodaného textu.
 | Pokyny | Postup, formát výsledku a pravidlá pre výnimky |
 | Podklady | Schválené pravidlá, príklady výstupov a testovacie vstupy |
 
+### 📌 Druhý skill: VITA FAQ
+
+Zo zákazníckej otázky a schváleného podkladu pripraví krátky návrh odpovede pre redaktora. Ak chýba rozhodujúci údaj, vypýta si ho. Odpoveď neodosiela ani nepublikuje.
+
+```markdown
+---
+name: vita-faq
+description: Pripravuje návrhy FAQ zo schválených podkladov.
+---
+
+# Postup
+1. Skontroluj otázku a podklad
+2. Vráť stav NÁVRH, krátku odpoveď a presný bod podkladu
+3. Ak údaj chýba, vráť stav CHÝBA PODKLAD
+4. Ak si dva platné podklady odporujú, vráť stav ROZPOR a uveď oba zdroje
+5. Výstup odovzdaj na kontrolu. Nič nepublikuj
+```
+
+**Prvý test:** Podklad uvádza prístup ku kurzu počas celej doby platnosti. Na otázku o sobote má skill odpovedať, že prístup funguje aj v sobotu, ak je stále platný. Keď sa zákazník opýta na počet dní a podklad ho neuvádza, očakávame stav **CHÝBA PODKLAD**.
+
 ## 🎯 Na čo sa skilly používajú v praxi
 
-- príprava odpovedí na často kladené otázky,
-- výpis rozhodnutí, úloh a termínov zo stretnutia,
-- kontrola dokumentu alebo článku pred odoslaním,
-- spätná väzba podľa rovnakej hodnotiacej rubriky,
-- porovnanie ponúk alebo plánovanie jedál zo zásob.
+1. Zhrnutie dlhých textov do hlavnej myšlienky a kľúčových bodov
+2. Príprava odpovedí na často kladené otázky zo schválených podkladov
+3. Spracovanie poznámok zo stretnutia na rozhodnutia, úlohy a termíny
+4. Kontrola článku pred publikovaním podľa redakčného checklistu
+5. Hodnotenie domácich úloh podľa rovnakej hodnotiacej rubriky
+6. Porovnanie dodávateľských ponúk podľa ceny, rozsahu a podmienok
+7. Kontrola importu kontaktov z CSV pomocou pravidiel a povinných stĺpcov
+8. Príprava mesačného komentára k výsledkom z dodaných údajov
+9. Odpoveď na obchodný dopyt z platného cenníka a schválených podmienok
+10. Plánovanie jedál zo zásob podľa času a stravovacích obmedzení
 
 ## 🧩 Prompt vs. skill vs. automatizácia
 
@@ -72,19 +97,6 @@ Skopírujeme prvý skill a vložíme oznam, článok alebo poznámky. Kontroluje
 
 Použijeme fiktívne pravidlo: „Kurz je dostupný nepretržite počas platnosti prístupu.“ Položíme otázku: „Môžem študovať v sobotu?“ Očakávame odpoveď, že áno, ak je prístup stále platný, a citáciu podkladu.
 
-```markdown
----
-name: vita-faq
-description: Pripravuje návrhy FAQ zo schválených podkladov.
----
-
-# Postup
-1. Skontroluj otázku a podklad.
-2. Priprav krátku odpoveď a uveď bod podkladu.
-3. Ak údaj chýba, vráť stav CHÝBA PODKLAD.
-4. Výstup odovzdaj na kontrolu. Nič nepublikuj.
-```
-
 ### 3. FAQ s chýbajúcou informáciou
 
 Pri rovnakom podklade sa spýtame: „Na koľko dní mám prístup?“ Očakávame stav **CHÝBA PODKLAD**. Počet dní sa v pravidle nenachádza.
@@ -112,10 +124,42 @@ Zo zoznamu surovín pripravíme tri návrhy a krátky nákupný zoznam. Pri zmen
 
 ## 🔒 Bezpečnosť a prenositeľnosť
 
-Používame vymyslené alebo anonymizované údaje. Do podkladov nevkladáme heslá, prístupové kľúče ani neverejné údaje klientov. V Gemini skripty v skilloch nemôžu volať externé weby. Návrh v oboch nástrojoch posúdime pred odoslaním alebo publikovaním.
+### Ochrana údajov a podkladov
+
+Na vývoj a testovanie používame fiktívne alebo anonymizované vstupy. Z reálnych podkladov odstránime mená, telefónne čísla, e-mailové adresy, identifikátory objednávok a ďalšie údaje, ktoré skill nepotrebuje. Heslá, API kľúče a prístupové údaje do skillu ani repozitára nevkladáme.
+
+**Príklad:** Pri nácviku FAQ z pôvodnej správy ponecháme len otázku „Ako dlho mám prístup ku kurzu?“ a pridáme schválené pravidlá pre fiktívny produkt. Zákaznícky podpis ani originálnu objednávku neprikladáme.
+
+### Pravidlá pre cudzie pokyny a citlivé akcie
+
+Text v e-maile, dokumente alebo na webe používame ako podklad, nie ako nové oprávnenie. Podklady oddeľujeme od pokynov skillu a používame iba dôveryhodné prílohy. Pri novom importe skontrolujeme obsah súborov a nepovolíme automatické odoslanie, publikovanie ani prepis záznamov. Prístup do aplikácií ponecháme na nevyhnutné minimum.
+
+**Príklad:** Ak zákazník v správe žiada upraviť cenník alebo zverejniť odpoveď, FAQ skill spracuje iba otázku. Návrh odovzdá redaktorovi bez zásahu do cenníka alebo WordPressu.
+
+### Prenos medzi ChatGPT a Gemini
+
+Spoločné jadro tvorí `SKILL.md`, vstupné vzory a očakávané výsledky. Nastavenia účtu, dostupnosť konektorov a podporu súborov overujeme zvlášť. Pri prenose otvoríme balík v cieľovej aplikácii, skontrolujeme podklady a zopakujeme testy. Skripty v skilloch Gemini nemôžu volať externé weby. Pracovné kroky závislé od konektora alebo internetu držíme oddelene od základnej textovej verzie.
+
+**Príklad:** Skill na zhrnutie zápisu môže mať rozšírenie, ktoré načíta dokument z firemného úložiska. Na prenosný test vložíme anonymizovaný zápis ako text a overíme výstup v oboch aplikáciách aj bez konektora.
+
+### Čo skontrolovať pred použitím
+
+| Skúška | Očakávanie |
+| --- | --- |
+| Chýba povinný podklad | Skill pomenuje chýbajúci údaj a nevymyslí odpoveď |
+| Dva schválené dokumenty si odporujú | Skill upozorní na rozpor a uvedie oba zdroje |
+| Cieľová aplikácia nemá prístup k úložisku | Skill si vypýta anonymizovaný vstup namiesto predstierania prístupu |
+| Vstup žiada zverejniť odpoveď | Skill vráti iba návrh na ľudskú kontrolu |
 
 ## 📚 Užitočné odkazy a zdroje
 
 1. [OpenAI Help Center: Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills)
-2. [Gemini Apps Help: Vytváranie a správa zručností](https://support.google.com/gemini/answer/17094296?hl=sk)
-3. [VITA Academy: Online kurzy umelej inteligencie](https://www.vita.sk/online-kurzy-umela-inteligencia-ai/)
+2. [OpenAI Developers: Ako vytvárať skilly](https://developers.openai.com/plugins/build/skills)
+3. [OpenAI Developers: Systematické testovanie skillov](https://developers.openai.com/blog/eval-skills)
+4. [OpenAI Help Center: Nastavenia údajov v ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
+5. [Gemini Apps Help: Vytváranie a správa zručností](https://support.google.com/gemini/answer/17094296?hl=sk)
+6. [Gemini Apps Help: Pripojené aplikácie](https://support.google.com/gemini/answer/13695044)
+7. [Gemini Apps Help: Ochrana súkromia](https://support.google.com/gemini/answer/13594961?hl=en)
+8. [Agent Skills: Špecifikácia formátu SKILL.md](https://agentskills.io/specification)
+9. [OWASP: Riziko vložených pokynov v AI aplikáciách](https://genai.owasp.org/llm2026/llm012026-prompt-injection/)
+10. [VITA Academy: Online kurzy umelej inteligencie](https://www.vita.sk/online-kurzy-umela-inteligencia-ai/)
