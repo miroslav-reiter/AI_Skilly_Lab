@@ -102,6 +102,14 @@ Rovnaké jadro môžete použiť vo všetkých troch nástrojoch: súbor `SKILL.
 
 ![ChatGPT: vyhľadávanie schopností a tlačidlo Pridať](./docs/images/skilly/chatgpt-pridat.jpg)
 
+![ChatGPT: tip na skill pre SEO a FAQ s tlačidlom Vyskúšať](./docs/images/skilly/chatgpt-tip-vita-seo-faq.jpg)
+
+**Vyskúšať** otvorí návrh skillu pre opakovanú úlohu. Nie je to potvrdenie inštalácie.
+
+![ChatGPT: tip na skill na YouTube SEO](./docs/images/skilly/chatgpt-tip-youtube-seo.jpg)
+
+Ďalší príklad je opakovaná kontrola metadát videí.
+
 Dostupnosť funkcie, nahrávania a zdieľania závisí od účtu a nastavení pracovného priestoru. [Oficiálny návod OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
 ### ✨ Google Gemini: zručnosti
@@ -112,6 +120,10 @@ Dostupnosť funkcie, nahrávania a zdieľania závisí od účtu a nastavení pr
 
 ![Gemini: ponuka Vytvoriť s možnosťou Nahrávanie](./docs/images/skilly/gemini-vytvorit.jpg)
 
+![Gemini: vita-youtube v časti Nainštalované](./docs/images/skilly/gemini-nainstalovana-zrucnost.jpg)
+
+Po importe overte, či je zručnosť v časti **Nainštalované**.
+
 Skripty vyžadujúce prístup na internet Gemini Apps nepodporuje. Pri aktualizácii referenčných súborov nahrajte celý balík aj s referenciami, nielen upravené pokyny. [Oficiálny návod Gemini](https://support.google.com/gemini/answer/17094296?hl=sk) · [Prenos skillov do Gemini](https://support.google.com/gemini/answer/18977944?hl=sk)
 
 ### 🚀 Google Antigravity: projektové a používateľské skilly
@@ -121,6 +133,14 @@ Skripty vyžadujúce prístup na internet Gemini Apps nepodporuje. Pri aktualiz�
 3. Otvorte konverzáciu v tomto projekte a zadajte `/vita-faq`. Pokračujte, len ak sa zobrazí správny skill. Pri relevantnom zadaní môže agent použiť skill aj bez explicitného príkazu.
 
 ![Google Antigravity: časť Skills & Rules a príklady vstavaných skillov](./docs/images/skilly/antigravity-skills-rules.jpg)
+
+![Antigravity: kontrola ZIP-u čaká na vstup](./docs/images/skilly/antigravity-zip-caka-na-vstup.jpg)
+
+**Waiting for user input** znamená, že kontrola ešte neskončila.
+
+![Antigravity: chyba pri kontrole obsahu ZIP-u](./docs/images/skilly/antigravity-zip-chyba-kontroly.jpg)
+
+**Errored** neznamená úspešný import. Skontrolujte obsah ZIP-u a umiestnenie súboru `SKILL.md`.
 
 Ak sa skill neukáže, skontrolujte koreň projektu, názov `SKILL.md` a či ste ZIP nerozbalili o priečinok príliš hlboko. Uloženie priečinka nie je dôkaz úspešného načítania. Ak agent pri rozbaľovaní čaká na schválenie príkazu, najprv skontrolujte, čo príkaz robí, alebo použite ručný postup vyššie. Postup je určený pre lokálny projekt, nie pre vzdialenú reláciu. [Oficiálny návod Antigravity](https://antigravity.google/docs/skills/)
 
