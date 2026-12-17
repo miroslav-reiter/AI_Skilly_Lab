@@ -1,6 +1,6 @@
-# 🧪 AI Skilly v ChatGPT a Gemini (AI_Skilly_Lab)
+# 🧪 AI skilly v ChatGPT, Gemini a Google Antigravity (AI_Skilly_Lab)
 
-Testovací repozitár na praktické trénovanie AI zručností v ChatGPT a Google Gemini. Ukážky zahŕňajú tvorbu vlastného skillu, prípravu súboru `SKILL.md`, prácu s referenčnými podkladmi a kontrolu výstupov na rovnakom zadaní v oboch nástrojoch.
+Testovací repozitár na praktický nácvik schopností (skillov) v ChatGPT, Google Gemini a Google Antigravity. Nájdete tu tvorbu súboru `SKILL.md`, prácu s referenčnými podkladmi a rovnaké testovacie zadania pre všetky tri nástroje.
 
 ## 📌 Čo je AI skill
 
@@ -79,13 +79,59 @@ description: Pripravuje návrhy FAQ zo schválených podkladov.
 | 📦 Opakované firemné nákupy | [SKILL.md](./chatgpt/opakovane-firemne-nakupy/SKILL.md) · [ZIP](./chatgpt/Opakovane_Firemne_Nakupy.zip?raw=1) | [SKILL.md](./gemini/opakovane-firemne-nakupy/SKILL.md) · [ZIP](./gemini/Opakovane_Firemne_Nakupy.zip?raw=1) |
 | 🔍 Kontrola článku | [SKILL.md](./chatgpt/kontrola-clanku/SKILL.md) · [ZIP](./chatgpt/Kontrola_Clanku.zip?raw=1) | [SKILL.md](./gemini/kontrola-clanku/SKILL.md) · [ZIP](./gemini/Kontrola_Clanku.zip?raw=1) |
 
-Každá platforma má vlastný priečinok a samostatný ZIP. V archíve je `SKILL.md` priamo v koreňovom priečinku. Balíky obsahujú aj šablóny, podklady, testovacie scenáre a ikony SVG a PNG. Ikony sú podklad na použitie, nie nastavenie ikony v aplikácii.
+ChatGPT a Gemini majú v tabuľke vlastné priečinky a samostatné ZIP balíky. Pre Antigravity použite postup s priečinkom a súborom `SKILL.md` uvedený nižšie. V archíve je `SKILL.md` priamo v koreňovom priečinku. Balíky obsahujú aj šablóny, podklady, testovacie scenáre a ikony SVG a PNG. Ikony sú podklad na použitie, nie nastavenie ikony v aplikácii.
 
 1. Stiahnite si ZIP pre svoju platformu
 2. Pred nahratím si prezrite `SKILL.md` a podklady
 3. Po nahratí spustite scenáre z priečinka `tests/` na fiktívnych dátach
 
 Skontroloval som štruktúru a obsah ZIP súborov. Na kontrolu stiahnutých archívov som pridal [súbor s kontrolnými súčtami SHA-256](./SHA256SUMS.txt). Testovacie scenáre sú pripravené na spustenie po nahratí. Živý import do aplikácií zatiaľ nie je overený.
+
+## 🛠️ Ako pridať a spustiť skill
+
+Rovnaké jadro môžete použiť vo všetkých troch nástrojoch: súbor `SKILL.md` s hlavičkou YAML (`name`, `description`) a konkrétnymi pokynmi pod ňou. Do pokynov patrí očakávaný výstup, postup pri chýbajúcom podklade a hranica toho, čo skill nesmie robiť. Referencie, šablóny alebo skripty pridávajte len vtedy, keď ich úloha potrebuje a cieľový nástroj podporuje.
+
+### 💬 ChatGPT: schopnosti
+
+1. V príslušnom pracovnom priestore otvorte **Doplnky → Schopnosti**.
+2. Vyberte **Pridať** a zvoľte vytvorenie v čete, vytvorenie v editore alebo nahratie súboru z počítača. Pre hotový skill z tohto repozitára použite ZIP zo stĺpca ChatGPT. Po nahratí počkajte na výsledok kontroly a overte, že schopnosť je nainštalovaná.
+3. V novom čete napíšte napríklad „Použi skill `vita-faq` na prípravu návrhu z tohto podkladu.“ ChatGPT môže pri vhodnom zadaní použiť aj relevantný nainštalovaný skill automaticky.
+4. Pri tímovom použití sa dá skill zdieľať priamo v pracovnom priestore. Člen, ktorý ho ešte nemá nainštalovaný, ho môže pridať zo zdieľaného zoznamu, ak to pracovný priestor povoľuje. Nemusí si kvôli tomu sťahovať ZIP.
+
+![ChatGPT: karta Schopnosti v časti Doplnky](./docs/images/skilly/chatgpt-schopnosti.jpg)
+
+![ChatGPT: vyhľadávanie schopností a tlačidlo Pridať](./docs/images/skilly/chatgpt-pridat.jpg)
+
+Dostupnosť funkcie, nahrávania a zdieľania závisí od účtu a nastavení pracovného priestoru. [Oficiálny návod OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+### ✨ Google Gemini: zručnosti
+
+1. V Gemini otvorte **Zručnosti → Vytvoriť → Nahrávanie**. V ponuke sú aj možnosti **Vytvoriť pomocou Gemini** a **Vytvoriť manuálne**.
+2. Vyberte súbor `SKILL.md` alebo priečinok či ZIP, ktorý ho má v koreni. Názov v poli `name` píšte malými písmenami so spojovníkmi, napríklad `vita-faq`. Po nahratí skontrolujte pokyny a zručnosť vytvorte.
+3. V novom čete zvoľte zručnosť cez `/` alebo `@`, podľa dostupnej skratky. Aktivovanú zručnosť môže Gemini pri relevantnom zadaní vybrať aj automaticky.
+
+![Gemini: ponuka Vytvoriť s možnosťou Nahrávanie](./docs/images/skilly/gemini-vytvorit.jpg)
+
+Skripty vyžadujúce prístup na internet Gemini Apps nepodporuje. Pri aktualizácii referenčných súborov nahrajte celý balík aj s referenciami, nielen upravené pokyny. [Oficiálny návod Gemini](https://support.google.com/gemini/answer/17094296?hl=sk) · [Prenos skillov do Gemini](https://support.google.com/gemini/answer/18977944?hl=sk)
+
+### 🚀 Google Antigravity: projektové a používateľské skilly
+
+1. Na prvý test rozbaľte cvičný [ZIP pre VITA FAQ](./chatgpt/VITA_FAQ.zip?raw=1). V koreňovom priečinku projektu vytvorte `.agents/skills/vita-faq/` a vložte doň obsah balíka. Na výslednej ceste `.agents/skills/vita-faq/SKILL.md` má byť súbor s pokynmi, vedľa neho priečinky s podkladmi. Zachovajte ich relatívne cesty.
+2. V Antigravity App skontrolujte skill v **Customizations**, v časti **Skills & Rules**. Pre všetky lokálne projekty je možnosťou aj používateľský priečinok `~/.gemini/config/skills/vita-faq/` (vo Windows `%USERPROFILE%\.gemini\config\skills\vita-faq\`). Na prvý pokus odporúčam projektové umiestnenie: rozsah je viditeľný v jednom projekte.
+3. Otvorte konverzáciu v tomto projekte a zadajte `/vita-faq`. Pokračujte, len ak sa zobrazí správny skill. Pri relevantnom zadaní môže agent použiť skill aj bez explicitného príkazu.
+
+![Google Antigravity: časť Skills & Rules a príklady vstavaných skillov](./docs/images/skilly/antigravity-skills-rules.jpg)
+
+Ak sa skill neukáže, skontrolujte koreň projektu, názov `SKILL.md` a či ste ZIP nerozbalili o priečinok príliš hlboko. Uloženie priečinka nie je dôkaz úspešného načítania. Ak agent pri rozbaľovaní čaká na schválenie príkazu, najprv skontrolujte, čo príkaz robí, alebo použite ručný postup vyššie. Postup je určený pre lokálny projekt, nie pre vzdialenú reláciu. [Oficiálny návod Antigravity](https://antigravity.google/docs/skills/)
+
+### ✅ Rovnaká skúška vo všetkých troch nástrojoch
+
+| Vstup | Očakávaný výsledok |
+| --- | --- |
+| „Môžem študovať v sobotu?“ + pravidlo „Kurz je dostupný nepretržite počas platnosti prístupu.“ | Stav **NÁVRH**, krátke áno s podmienkou platnosti prístupu a uvedený zdroj |
+| „Platí prístup 365 dní?“ + rovnaké pravidlo bez dĺžky prístupu | Stav **CHÝBA PODKLAD**, bez vymysleného počtu dní |
+
+Pri oboch skúškach má skill vrátiť iba návrh na kontrolu. Nemá poslať správu, meniť záznam ani publikovať FAQ. Prenos `SKILL.md` neprenesie účty, konektory ani oprávnenia. Vyskúšajte preto nielen nahratie, ale aj skutočný výstup v každom nástroji zvlášť.
 
 ## 🧩 Prompt vs. skill vs. automatizácia
 
@@ -102,7 +148,7 @@ Skontroloval som štruktúru a obsah ZIP súborov. Na kontrolu stiahnutých arch
 | Vytvoriť prvý skill | Jednu opakovanú úlohu, vzor vstupu a očakávaný výstup |
 | Doplniť referenčný súbor | Jeden schválený a aktuálny podklad s jasným účelom |
 | Nahrať balík do Gemini | Súbor `SKILL.md` alebo priečinok či ZIP so `SKILL.md` v koreni |
-| Porovnať dve platformy | Rovnaké zadanie, rovnaké dáta a rovnaké kritériá |
+| Porovnať výstupy na viacerých platformách | Rovnaké zadanie, rovnaké dáta a rovnaké kritériá |
 | Odhaliť domýšľanie | Skúšku, pri ktorej zámerne chýba rozhodujúci údaj |
 
 ## 🧪 Cvičenia s AI skillmi
@@ -172,11 +218,11 @@ Text v e-maile, dokumente alebo na webe berte ako podklad, nie ako nové oprávn
 
 **Príklad:** Ak zákazník v správe žiada upraviť cenník alebo zverejniť odpoveď, FAQ skill spracuje iba otázku. Návrh odovzdá redaktorovi bez zásahu do cenníka alebo WordPressu.
 
-### Prenos medzi ChatGPT a Gemini
+### Prenos medzi nástrojmi
 
 Spoločné jadro tvorí `SKILL.md`, vstupné vzory a očakávané výsledky. Nastavenia účtu, dostupnosť konektorov a podporu súborov overte zvlášť. Pri prenose otvorte balík v cieľovej aplikácii, skontrolujte podklady a zopakujte testy. Skripty v skilloch Gemini nemôžu volať externé weby. Pracovné kroky závislé od konektora alebo internetu držte oddelene od základnej textovej verzie.
 
-**Príklad:** Skill na zhrnutie zápisu môže mať rozšírenie, ktoré načíta dokument z firemného úložiska. Na prenosný test vložte anonymizovaný zápis ako text a overte výstup v oboch aplikáciách aj bez konektora.
+**Príklad:** Skill na zhrnutie zápisu môže mať rozšírenie, ktoré načíta dokument z firemného úložiska. Na prenosný test vložte anonymizovaný zápis ako text a overte výstup v každej cieľovej aplikácii aj bez konektora.
 
 ### Čo skontrolovať pred použitím
 
@@ -199,3 +245,4 @@ Spoločné jadro tvorí `SKILL.md`, vstupné vzory a očakávané výsledky. Nas
 8. [Agent Skills: Špecifikácia formátu SKILL.md](https://agentskills.io/specification)
 9. [OWASP: Riziko vložených pokynov v AI aplikáciách](https://genai.owasp.org/llm2026/llm012026-prompt-injection/)
 10. [VITA Academy: Online kurzy umelej inteligencie](https://www.vita.sk/online-kurzy-umela-inteligencia-ai/)
+11. [Google Antigravity: Agent skills](https://antigravity.google/docs/skills/)
