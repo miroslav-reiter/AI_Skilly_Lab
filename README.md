@@ -161,6 +161,10 @@ Pri oboch skúškach má skill vrátiť iba návrh na kontrolu. Nemá poslať sp
 | Skill | Opakovateľná schopnosť s rovnakými pravidlami | „Z každého zápisu vyber rozhodnutia, úlohy a termíny.“ |
 | Automatizácia | Spustenie práce pri udalosti alebo podľa harmonogramu | „Keď pribudne zápis, priprav návrh prehľadu.“ |
 
+## 📬 E-mailové workflowy
+
+[Samostatný praktický sprievodca e-mailovými workflowmi](./Emailove_Workflowy.md) vysvetľuje prepojenie schránok cez anymailmcp a MCPEmails, rozsah oprávnení a bezpečné spracovanie pošty. Obsahuje autentické ukážky rozhraní, kopírovateľné dopyty v slovenčine a angličtine, päť rozšírených dopytov podľa GCSE a prehľad automatizácií.
+
 ## 🧠 Skilly cheat sheet
 
 | Cieľ | Čo si pripraviť |
